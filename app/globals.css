@@ -1,0 +1,48 @@
+/*
+  Site-wide base styles. Each page's layout lives in its own CSS module:
+  app/landing.module.css (Home), components/inner/inner.module.css (inner pages),
+  components/chrome.module.css (header and footer), components/forms.module.css (About forms).
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #c8794f;
+  outline-offset: 2px;
+}

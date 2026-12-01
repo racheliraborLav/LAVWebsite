@@ -1,0 +1,65 @@
+/* About page extras on top of components/inner/inner.module.css */
+
+.gallery {
+  padding-top: 56px;
+}
+.galleryRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.short {
+  aspect-ratio: 3 / 4;
+  margin-top: 40px;
+}
+.tall {
+  aspect-ratio: 3 / 4.6;
+}
+@media (max-width: 860px) {
+  .galleryRow {
+    grid-template-columns: repeat(5, 46%);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.statement {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid #222;
+}
+.big {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.onDarkText {
+  color: #dbdbdb;
+}
+.lines {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.lines li {
+  padding: 14px 0;
+  border-top: 1px solid #4b5c5c;
+}
+.lines li:last-child {
+  border-bottom: 1px solid #4b5c5c;
+}
+.lines li a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.formWrap > form {
+  border: 1px solid #dbdbdb;
+}
