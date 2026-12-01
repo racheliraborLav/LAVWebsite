@@ -1,0 +1,184 @@
+/* Site header and footer from the "LAV Systems landing page redesign" design. Sizes are in px, as in the design. */
+
+/* The design measures boxes without their padding (the browser default), unlike the rest of the site. */
+.bar,
+.bar *,
+.footer,
+.footer * {
+  box-sizing: content-box;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #223232;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.brand img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+  font-size: 15px;
+}
+.link {
+  padding: 12px 0;
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.link:hover {
+  opacity: 0.7;
+}
+.link[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.cta {
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: #fff;
+  color: #223232;
+  font-weight: 500;
+  text-decoration: none;
+}
+.cta:hover {
+  color: #3d5757;
+}
+@media (max-width: 860px) {
+  .link {
+    display: none;
+  }
+}
+
+/* Thin bar under the header that fills as the page scrolls (browsers with scroll timelines only) */
+.progress {
+  height: 2px;
+  background: #e09a72;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+@keyframes grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.footer {
+  background: #222;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.footerTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px 64px;
+}
+.footerBrand {
+  flex: 1 1 260px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.footerBrand img {
+  display: block;
+  width: auto;
+  height: 30px;
+  align-self: flex-start;
+}
+.footerBrand p {
+  margin: 0;
+  color: #b5b8ad;
+  font-size: 15px;
+}
+.footerCols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 72px;
+}
+.footerCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.footerCol h2 {
+  margin: 0;
+  padding-bottom: 8px;
+  color: #b5b8ad;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.footerCol a {
+  padding: 8px 0;
+  color: #fff;
+  text-decoration: none;
+}
+.footerCol a:hover {
+  opacity: 0.7;
+}
+.footerBottom {
+  border-top: 1px solid #4a4a4a;
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  color: #b5b8ad;
+  font-size: 14px;
+}
+.footerBottom > span:first-child {
+  align-self: center;
+}
+.legal {
+  display: flex;
+  gap: 24px;
+}
+.legal a {
+  padding: 12px 0;
+  color: #b5b8ad;
+}
