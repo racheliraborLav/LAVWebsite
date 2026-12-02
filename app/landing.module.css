@@ -863,10 +863,12 @@
   flex-direction: column;
   gap: 20px;
 }
+/* The cards start at the very left edge of the screen; the right side keeps the content column's edge. */
 .industryTrack {
   gap: 20px;
-  padding-inline: max(32px, calc((100% - 1200px) / 2 + 32px));
-  scroll-padding-inline: max(32px, calc((100% - 1200px) / 2 + 32px));
+  padding-left: 0;
+  padding-right: max(32px, calc((100% - 1200px) / 2 + 32px));
+  scroll-padding-left: 0;
 }
 .industry {
   position: relative;

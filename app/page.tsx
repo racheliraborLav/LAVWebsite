@@ -11,6 +11,10 @@ import { ArrowDown, ArrowUpRight } from "@/components/landing/Icons";
 import { ACE_NAV, ACE_PIPELINES, ACE_TABS, CALL_AGENDA, CLIENTS, STATS } from "@/lib/landing";
 import styles from "./landing.module.css";
 
+// The "Why leading teams trust LAV Systems" section is hidden until its quotes and stats are ready.
+// Set this to true to show it again.
+const SHOW_PROOF = false;
+
 // Home page, built from the "LAV Systems landing page redesign" design (Main.dc.html).
 // Words live in lib/landing.ts; this file is the layout.
 
@@ -199,30 +203,32 @@ export default function Home() {
 
         <Industries />
 
-        {/* Customer success */}
-        <section id="proof" className={styles.proof}>
-          <div className={`${styles.wrap} ${styles.proofInner}`}>
-            <div className={`${styles.proofImage} ${styles.rv}`}>
-              <Image
-                src="/landing/proof-team.jpg"
-                alt="A team of colleagues laughing together over coffee"
-                fill
-                sizes="340px"
-              />
+        {/* Customer success ("Why leading teams trust LAV Systems"): hidden for now, see SHOW_PROOF above. */}
+        {SHOW_PROOF && (
+          <section id="proof" className={styles.proof}>
+            <div className={`${styles.wrap} ${styles.proofInner}`}>
+              <div className={`${styles.proofImage} ${styles.rv}`}>
+                <Image
+                  src="/landing/proof-team.jpg"
+                  alt="A team of colleagues laughing together over coffee"
+                  fill
+                  sizes="340px"
+                />
+              </div>
+              <Testimonials />
             </div>
-            <Testimonials />
-          </div>
-          <div className={`${styles.wrap} ${styles.statsWrap}`}>
-            <div className={styles.stats}>
-              {STATS.map((s) => (
-                <div key={s.label}>
-                  <div className={styles.statValue}>{s.value}</div>
-                  <div className={styles.statLabel}>{s.label}</div>
-                </div>
-              ))}
+            <div className={`${styles.wrap} ${styles.statsWrap}`}>
+              <div className={styles.stats}>
+                {STATS.map((s) => (
+                  <div key={s.label}>
+                    <div className={styles.statValue}>{s.value}</div>
+                    <div className={styles.statLabel}>{s.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Contact */}
         <section id="contact" className={styles.contact}>
