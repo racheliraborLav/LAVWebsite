@@ -6,7 +6,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "/#services" },
   { label: "ACE platform", href: "/#ace" },
   { label: "Who we serve", href: "/#industries" },
-  { label: "Customer success", href: "/#proof" },
+  { label: "Customer success", href: "/customer-success" },
   { label: "Resources", href: "/#articles" },
 ];
 
@@ -261,7 +261,7 @@ export const FOOTER_COLUMNS = [
       { label: "Blog", href: "/blog" },
       { label: "E-book", href: "/customer-success#e-book" },
       { label: "Webinars", href: "/webinars" },
-      { label: "Customer success", href: "/#proof" },
+      { label: "Customer success", href: "/customer-success" },
     ],
   },
   {
